@@ -1,0 +1,152 @@
+{
+  "products": [
+    {
+      "id": "UHJvZHVjdDox",
+      "name": "Smart Lock Pro X",
+      "slug": "smart-lock-pro-x",
+      "description": "The Smart Lock Pro X offers secure keyless entry with biometric access, app control, and auto-lock support for modern homes.",
+      "category": {
+        "id": "Q2F0ZWdvcnk6MQ==",
+        "name": "Smart Locks",
+        "slug": "smart-locks"
+      },
+      "productType": {
+        "id": "UHJvZHVjdFR5cGU6MQ==",
+        "name": "Digital Lock",
+        "slug": "digital-lock"
+      },
+      "pricing": {
+        "priceRange": {
+          "start": {
+            "gross": {
+              "amount": 189.99,
+              "currency": "USD"
+            }
+          },
+          "stop": {
+            "gross": {
+              "amount": 219.99,
+              "currency": "USD"
+            }
+          }
+        },
+        "onSale": true
+      },
+      "variants": [
+        {
+          "id": "UHJvZHVjdFZhcmlhbnQ6MQ==",
+          "name": "Standard",
+          "sku": "SLPX-STD-BLK",
+          "pricing": {
+            "price": {
+              "gross": {
+                "amount": 189.99,
+                "currency": "USD"
+              }
+            }
+          },
+          "attributes": [
+            {
+              "attribute": {
+                "id": "QXR0cmlidXRlOjE=",
+                "name": "Color",
+                "slug": "color",
+                "inputType": "DROPDOWN"
+              },
+              "values": [
+                {
+                  "id": "QXR0cmlidXRlVmFsdWU6MQ==",
+                  "name": "Black",
+                  "slug": "black",
+                  "value": "Black",
+                  "reference": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "UHJvZHVjdFZhcmlhbnQ6Mg==",
+          "name": "Premium",
+          "sku": "SLPX-PRM-GLD",
+          "pricing": {
+            "price": {
+              "gross": {
+                "amount": 219.99,
+                "currency": "USD"
+              }
+            }
+          },
+          "attributes": [
+            {
+              "attribute": {
+                "id": "QXR0cmlidXRlOjE=",
+                "name": "Color",
+                "slug": "color",
+                "inputType": "DROPDOWN"
+              },
+              "values": [
+                {
+                  "id": "QXR0cmlidXRlVmFsdWU6Mg==",
+                  "name": "Golden",
+                  "slug": "golden",
+                  "value": "Golden",
+                  "reference": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "media": [
+        {
+          "id": "TWVkaWE6MQ==",
+          "url": "/src/assets/product-lock-1.jpg",
+          "alt": "Smart Lock front view"
+        },
+        {
+          "id": "TWVkaWE6Mg==",
+          "url": "/src/assets/product-lock-2.jpg",
+          "alt": "Smart Lock side view"
+        },
+        {
+          "id": "TWVkaWE6Mw==",
+          "url": "/src/assets/product-lock-3.jpg",
+          "alt": "Smart Lock installed on door"
+        }
+      ],
+      "thumbnail": {
+        "url": "/src/assets/product-lock-1.jpg",
+        "alt": "Smart Lock thumbnail"
+      },
+      "attributes": [
+        {
+          "attribute": {
+            "id": "QXR0cmlidXRlOjI=",
+            "name": "Brand",
+            "slug": "brand",
+            "inputType": "DROPDOWN"
+          },
+          "values": [
+            {
+              "id": "QXR0cmlidXRlVmFsdWU6Mw==",
+              "name": "SecureHome",
+              "slug": "securehome",
+              "value": "SecureHome"
+            }
+          ]
+        }
+      ],
+      "metadata": [
+        {
+          "key": "rating",
+          "value": "4.7"
+        },
+        {
+          "key": "reviews_count",
+          "value": "918"
+        }
+      ]
+    }
+  ]
+}
