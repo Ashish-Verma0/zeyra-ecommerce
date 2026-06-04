@@ -1,0 +1,37 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Same-origin API proxy (no CORS) — set SALEOR_API_ORIGIN in Netlify env
+[[redirects]]
+  from = "/api/graphql"
+  to = "/.netlify/functions/graphql"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/graphql/"
+  to = "/.netlify/functions/graphql"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/media/*"
+  to = "/.netlify/functions/media/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/signup-otp/*"
+  to = "/.netlify/functions/signup-otp/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

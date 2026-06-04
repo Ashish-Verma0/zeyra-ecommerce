@@ -1,8 +1,9 @@
 /**
- * Central Saleor URLs from env. Set `VITE_SALEOR_API_ORIGIN` in `.env` / `.env.local` (see `.env.example`).
+ * Central Saleor URLs — works on every deploy target (Vercel, Netlify, Cloudflare, Docker, `npm start`, etc.).
  *
- * - Dev (default): browser calls `/api/graphql/` → Vite proxies to same origin value in `vite.config.ts`.
- * - Optional `VITE_API_BASE_URL`: full GraphQL URL override (any mode); direct URL in dev may cause CORS issues.
+ * Browser always uses same-origin `/api/graphql/` (no CORS). Platform proxies forward to `SALEOR_API_ORIGIN`.
+ * Set `VITE_SALEOR_API_ORIGIN` at build time for media URLs + optional direct-API fallback.
+ * Override with `VITE_API_BASE_URL` only if you intentionally call Saleor directly from the browser.
  */
 
 const trim = (v: string | undefined) => (v ?? "").trim();
@@ -28,12 +29,15 @@ function graphqlUrlFromOverride(override: string): string {
   return withTrailingSlash(`${base}/api/graphql`);
 }
 
-/** Axios `baseURL` — GraphQL HTTP endpoint. */
+const graphqlSameOriginDisabled =
+  String(import.meta.env.VITE_GRAPHQL_SAME_ORIGIN ?? "").trim().toLowerCase() === "false";
+
+/** Axios `baseURL` — GraphQL HTTP endpoint (same-origin proxy by default). */
 export const GRAPHQL_HTTP_URL: string = (() => {
   if (VITE_API_BASE_URL) {
     return graphqlUrlFromOverride(VITE_API_BASE_URL);
   }
-  if (import.meta.env.DEV) {
+  if (!graphqlSameOriginDisabled) {
     return "/api/graphql/";
   }
   if (VITE_SALEOR_API_ORIGIN) {
@@ -41,3 +45,8 @@ export const GRAPHQL_HTTP_URL: string = (() => {
   }
   return "http://localhost:8000/api/graphql/";
 })();
+
+/** Used when host has no API proxy (static-only); requires CORS on Saleor. */
+export const GRAPHQL_DIRECT_FALLBACK_URL: string | undefined = VITE_SALEOR_API_ORIGIN
+  ? withTrailingSlash(`${VITE_SALEOR_API_ORIGIN}/api/graphql`)
+  : undefined;

@@ -1,6 +1,9 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { API_ROUTES, GRAPHQL_MUTATIONS } from "./apiRoutes";
+import { GRAPHQL_DIRECT_FALLBACK_URL } from "@/config/saleorEnv";
 import { tokenService } from "@/utils/tokenService";
+
+const PROXY_FALLBACK_STATUSES = new Set([404, 405, 502, 503, 504]);
 
 let isRefreshing = false;
 let failedQueue: Array<{
@@ -159,10 +162,27 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   async (error: AxiosError) => {
-    const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
+    const originalRequest = error.config as InternalAxiosRequestConfig & {
+      _retry?: boolean;
+      _proxyFallback?: boolean;
+    };
 
     if (error.response?.status === 401 && !originalRequest._retry) {
       return handleTokenRefresh(originalRequest);
+    }
+
+    const status = error.response?.status;
+    if (
+      GRAPHQL_DIRECT_FALLBACK_URL &&
+      originalRequest &&
+      !originalRequest._proxyFallback &&
+      status !== undefined &&
+      PROXY_FALLBACK_STATUSES.has(status) &&
+      (originalRequest.baseURL === "/api/graphql/" || originalRequest.baseURL === "/api/graphql")
+    ) {
+      originalRequest._proxyFallback = true;
+      originalRequest.baseURL = GRAPHQL_DIRECT_FALLBACK_URL;
+      return axiosInstance(originalRequest);
     }
 
     return Promise.reject(error);

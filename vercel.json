@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/graphql/", "destination": "/api/graphql" },
+    { "source": "/media/:path*", "destination": "/api/media/:path*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

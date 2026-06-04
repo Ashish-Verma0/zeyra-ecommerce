@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_SALEOR_API_ORIGIN?: string;
   /** Full GraphQL URL override (any mode). Dev: direct URL may need CORS on Saleor. */
   readonly VITE_API_BASE_URL?: string;
+  /** Set to `false` to call Saleor directly in prod (CORS + HTTPS required). Default: same-origin `/api/graphql/`. */
+  readonly VITE_GRAPHQL_SAME_ORIGIN?: string;
   /** Optional Vite proxy target; defaults to `VITE_SALEOR_API_ORIGIN` then localhost:8000. */
   readonly VITE_GRAPHQL_PROXY_TARGET?: string;
   readonly VITE_SALEOR_MEDIA_ORIGIN?: string;

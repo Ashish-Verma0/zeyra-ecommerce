@@ -33,8 +33,11 @@ export function resolveMediaUrl(url: string | null | undefined): string {
     }
   }
 
-  const saleorOrigin = (import.meta.env.VITE_SALEOR_API_ORIGIN as string | undefined)?.replace(/\/$/, "");
-  if (saleorOrigin && import.meta.env.PROD) {
+  const useDirectMedia =
+    String(import.meta.env.VITE_GRAPHQL_SAME_ORIGIN ?? "").trim().toLowerCase() === "false";
+  const saleorOrigin = (import.meta.env.VITE_SALEOR_MEDIA_ORIGIN as string | undefined)?.replace(/\/$/, "")
+    || (import.meta.env.VITE_SALEOR_API_ORIGIN as string | undefined)?.replace(/\/$/, "");
+  if (useDirectMedia && saleorOrigin) {
     return raw.startsWith("/") ? `${saleorOrigin}${raw}` : `${saleorOrigin}/${raw}`;
   }
 
